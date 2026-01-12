@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Netlify App</title>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="app">Loading app...</div>
+
+    <script type="text/babel">
+        // Accessing Netlify Environment Variables
+        // Note: For plain HTML/JS without a build step, 
+        // Netlify variables aren't automatically injected into the browser.
+        // You would usually need a build tool (like Vite) or Netlify Functions.
+        
+        const apiKey = "YOUR_FALLBACK_OR_PROCESS_ENV"; 
+
+        const initApp = () => {
+            const appDiv = document.getElementById('app');
+            appDiv.innerHTML = `<h1>App is Running!</h1><p>Ready to fetch data.</p>`;
+            console.log("App initialized");
+        };
+
+        initApp();
+    </script>
+</body>
+</html>
